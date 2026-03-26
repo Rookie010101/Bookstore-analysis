@@ -1,4 +1,4 @@
-Date,Title,Quantity Sold,Total Revenue
+Date,Title,Quantity_Sold,Total_Revenue
 2024-01-03,The Great Gatsby,3,38.97
 2024-01-03,Atomic Habits,5,84.95
 2024-01-04,Harry Potter and the Philosopher's Stone,4,63.96
@@ -79,7 +79,7 @@ Date,Title,Quantity Sold,Total Revenue
 2024-04-18,Ender's Game,2,27.98
 2024-04-19,Brave New World,3,37.47
 2024-04-20,The Fault in Our Stars,5,64.95
-2024-05-01,Atomic Habits,10,169.90
+2024-05-01,Atomic Habits,10,169.9
 2024-05-02,Sapiens,6,113.94
 2024-05-03,Harry Potter and the Philosopher's Stone,8,127.92
 2024-05-04,The Alchemist,5,64.95

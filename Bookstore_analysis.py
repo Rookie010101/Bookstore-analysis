@@ -111,7 +111,7 @@ class Bookstore:
         print("\n-> Generating visual dashboard... Close the popup window to return to the menu.")
 
         # 2. Merge Data: Combine sales and inventory to link Genre/Price to Sales
-        # We merge on 'Title' so every sale knows the Genre and Price of that book
+        
         merged_df = pd.merge(self.sales_df, self.inventory_df, on="Title", how="inner")
         
         # 3. Ensure Data Types are correct for plotting
@@ -160,15 +160,12 @@ class Bookstore:
             'Price': 'mean',
             'Quantity_Sold': 'sum'
         })
-        # Calculate the mathematical correlation between the two columns
         corr_matrix = book_stats[['Price', 'Quantity_Sold']].corr()
         sns.heatmap(
             corr_matrix, annot=True, cmap='coolwarm', 
             vmin=-1, vmax=1, ax=axes[1, 1], square=True, fmt=".2f"
         )
         axes[1, 1].set_title('Correlation: Price vs. Sales Volume', fontsize=12, fontweight='bold')
-        
-        # 5. Clean up layout and display
         plt.tight_layout()
         plt.show()
 
@@ -196,7 +193,10 @@ class Bookstore:
                     try:
                         price = float(input("Enter Price: $"))
                         quantity = int(input("Enter Initial Quantity: "))
-                        my_bookstore.add_book(title, author, genre, price, quantity)
+                        if quantity <= 0 and price <= 0:
+                            print("Price & Quantity must be a positive integer!")
+                        else:
+                            my_bookstore.add_book(title, author, genre, price, quantity)
                     except ValueError:
                         print("-> Error: Price must be a number and Quantity must be a whole number.")
                 case 2:
@@ -204,7 +204,12 @@ class Bookstore:
                     title = input("Enter Book Title to update: ")
                     try:
                         quantity = int(input("Enter number of books to add to stock: "))
-                        my_bookstore.update_inventory(title, quantity)
+                        if quantity <= 0:
+                            print("Quantity must be a positive integer!")
+                        else:
+                            my_bookstore.update_inventory(title, quantity)
+                    except ValueError:
+                        print("Error: Quantity must be an integer.")
                     except ValueError:
                         print("-> Error: Quantity must be a whole number.")
                 case 3:
@@ -212,9 +217,12 @@ class Bookstore:
                     title = input("Enter Book Title sold: ")
                     try:
                         quantity = int(input("Enter number of copies sold: "))
-                        my_bookstore.record_sale(title, quantity)
+                        if quantity <= 0:
+                            print("Quantity must be a positive integer!")
+                        else:
+                            my_bookstore.record_sale(title, quantity)
                     except ValueError:
-                        print("-> Error: Quantity must be a whole number.")
+                        print("Error: Quantity must be an integer.")
                 case 4:
                     my_bookstore.generate_report()
                 case 5:
