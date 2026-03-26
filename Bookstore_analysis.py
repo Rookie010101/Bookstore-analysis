@@ -218,7 +218,7 @@ class Bookstore:
                 case 4:
                     my_bookstore.generate_report()
                 case 5:
-                    my_bookstore.visualisation()
+                    my_bookstore.visualize_data()
                 case 6:
                     my_bookstore.save_data()
                     print("Exiting program. Have a great day!")
@@ -227,5 +227,5 @@ class Bookstore:
                 case _:
                     print("-> Invalid choice. Please enter a number between 1 and 5.")
 
-    if __name__ == "__main__":
-        main_menu()
+if __name__ == "__main__":
+    Bookstore.main_menu()
